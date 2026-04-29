@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Cadeia de Valor do Jeans</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS (Estilização) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        indigo: {
+                            900: '#1e1b4b',
+                            800: '#312e81',
+                            600: '#4f46e5',
+                            500: '#6366f1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Estilos Personalizados */
+        body {
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .bg-denim-pattern {
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%),
+                        url('https://www.transparenttextures.com/patterns/denim.png');
+        }
+
+        /* Animação Flutuante para o Hero */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Estilo da barra de progresso */
+        .progress-bar-fill {
+            transition: width 2s ease-out;
+            width: 0;
+        }
+
+        /* Placeholder de Imagens */
+        .image-placeholder {
+            background: linear-gradient(45deg, #1e293b, #334155);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            font-weight: 500;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            min-height: 300px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-slate-900/80 border-b border-white/10" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 font-heading font-bold text-2xl text-white">
+                    <i class="fa-solid fa-leaf text-indigo-500 mr-2"></i>Projeto Jeans
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 font-medium">
+                        <a href="#intro" class="hover:text-indigo-400 transition-colors">Introdução</a>
+                        <a href="#producao" class="hover:text-indigo-400 transition-colors">Produção</a>
+                        <a href="#consumo" class="hover:text-indigo-400 transition-colors">Consumo</a>
+                        <a href="#descarte" class="hover:text-indigo-400 transition-colors">Descarte</a>
+                        <a href="#solucoes" class="bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-full transition-colors text-white">Soluções</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center bg-denim-pattern pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div class="absolute w-96 h-96 bg-indigo-500 rounded-full blur-[128px] top-1/4 -left-20"></div>
+            <div class="absolute w-96 h-96 bg-blue-500 rounded-full blur-[128px] bottom-1/4 -right-20"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto" data-aos="zoom-in" data-aos-duration="1500">
+            <p class="text-indigo-400 font-semibold tracking-[0.2em] uppercase mb-4" data-aos="fade-up" data-aos-delay="300">Trabalho Escolar</p>
+            <h1 class="text-5xl md:text-7xl font-heading font-black mb-6 leading-tight">
+                A Cadeia de Valor<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">do Jeans</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 mb-10 max-w-3xl mx-auto font-light" data-aos="fade-up" data-aos-delay="600">
+                Uma análise imersiva sobre a jornada produtiva, os impactos socioambientais e os desafios do descarte têxtil.
+            </p>
+            <a href="#intro" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/10 hover:bg-white/20 transition-all border border-white/20 animate-float" data-aos="fade-up" data-aos-delay="900">
+                <i class="fa-solid fa-arrow-down text-xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Seção: Por que o Jeans? -->
+    <section id="intro" class="py-24 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-heading font-bold mb-4">Por que o Jeans?</h2>
+                <div class="h-1 w-24 bg-indigo-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:border-indigo-500 transition-colors" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-indigo-500/20 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-shirt text-2xl text-indigo-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 font-heading">Popularidade</h3>
+                    <p class="text-slate-400 text-lg">É uma das peças mais produzidas no mundo, com milhares de milhões de unidades fabricadas anualmente. Está presente no guarda-roupa de quase todos.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:border-indigo-500 transition-colors" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-red-500/20 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-droplet text-2xl text-red-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 font-heading">Intensidade</h3>
+                    <p class="text-slate-400 text-lg">A sua produção é extremamente intensiva em recursos naturais, exigindo quantidades astronómicas de água e produtos químicos tóxicos.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 hover:border-indigo-500 transition-colors" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-14 h-14 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-earth-americas text-2xl text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 font-heading">Globalização</h3>
+                    <p class="text-slate-400 text-lg">Uma única calça pode atravessar três continentes, envolvendo uma rede logística imensa, antes de chegar às mãos do consumidor final.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Produção -->
+    <section id="producao" class="py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                
+                <div data-aos="fade-right">
+                    <p class="text-indigo-500 font-bold tracking-widest uppercase mb-2">Fase Inicial</p>
+                    <h2 class="text-4xl font-heading font-bold mb-6">O Cultivo do Algodão e a Escassez Hídrica</h2>
+                    <p class="text-xl text-slate-300 mb-6 leading-relaxed">
+                        A cadeia produtiva começa nos campos agrícolas. O algodão é uma planta com enorme sede. São necessários cerca de <strong class="text-white bg-indigo-600/30 px-2 py-1 rounded">10.000 litros de água</strong> para cultivar fibra suficiente para uma única calça de ganga.
+                    </p>
+                    <ul class="space-y-4 text-slate-400 text-lg">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-exclamation text-amber-500 mt-1 mr-3"></i>
+                            <span>Uso massivo de pesticidas e fertilizantes químicos que degradam o solo.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-exclamation text-amber-500 mt-1 mr-3"></i>
+                            <span>Contaminação de lençóis freáticos nas comunidades rurais.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="image-placeholder" data-aos="fade-left">
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-seedling text-6xl text-indigo-400 mb-4 opacity-50"></i>
+                        <p></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tingimento -->
+            <div class="grid md:grid-cols-2 gap-16 items-center mt-32">
+                <div class="image-placeholder order-2 md:order-1" data-aos="fade-right">
+                    <div class="flex flex-col items-center">
+                        <i class="fa-solid fa-industry text-6xl text-indigo-400 mb-4 opacity-50"></i>
+                        <p></p>
+                    </div>
+                </div>
+
+                <div class="order-1 md:order-2" data-aos="fade-left">
+                    <p class="text-indigo-500 font-bold tracking-widest uppercase mb-2">Manufatura</p>
+                    <h2 class="text-4xl font-heading font-bold mb-6">O Impacto do Azul Índigo e as Questões Sociais</h2>
+                    <p class="text-xl text-slate-300 mb-6 leading-relaxed">
+                        Para obter a cor clássica, a indústria utiliza corantes sintéticos, fixadores e metais pesados. Sem tratamento adequado, as fábricas despejam efluentes tóxicos que matam ecossistemas aquáticos.
+                    </p>
+                    <div class="bg-red-900/20 border-l-4 border-red-500 p-6 rounded-r-lg mt-6">
+                        <h4 class="font-bold text-white mb-2 text-lg">O Risco da Silicose</h4>
+                        <p class="text-slate-300">O jateamento de areia (*sandblasting*) utilizado para dar o aspeto "gasto" ao tecido causa doenças pulmonares incuráveis nos operários, que frequentemente trabalham em condições precárias.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Consumo e Logística -->
+    <section id="consumo" class="py-24 bg-slate-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="zoom-in">
+            <i class="fa-solid fa-plane-departure text-5xl text-indigo-500 mb-6"></i>
+            <h2 class="text-4xl font-heading font-bold mb-6">O Ciclo do Fast Fashion</h2>
+            <p class="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-12">
+                O modelo atual exige uma logística global frenética. As peças são desenhadas para durar pouco tempo (*obsolescência programada*). O transporte constante de mercadorias em navios e aviões gera uma <strong class="text-white">pegada de carbono monumental</strong>, agravando o aquecimento global.
+            </p>
+        </div>
+    </section>
+
+    <!-- Seção: Descarte (Dados com Barras Animadas) -->
+    <section id="descarte" class="py-24 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-heading font-bold mb-4">O Problema do Descarte</h2>
+                <div class="h-1 w-24 bg-indigo-500 mx-auto rounded"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <h3 class="text-3xl font-bold mb-8">Dados do Setor</h3>
+                    
+                    <!-- Barra 1 -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-slate-300">Resíduos Têxteis Gerados</span>
+                            <span class="font-bold text-white">100%</span>
+                        </div>
+                        <div class="h-4 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-indigo-500 progress-bar" data-width="100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Barra 2 -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-slate-300">Descarte em Aterros/Lixeiras</span>
+                            <span class="font-bold text-amber-400">92%</span>
+                        </div>
+                        <div class="h-4 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-500 progress-bar" data-width="92%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Barra 3 -->
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-slate-300">Taxa de Reciclagem Efetiva</span>
+                            <span class="font-bold text-red-400">&lt; 8%</span>
+                        </div>
+                        <div class="h-4 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-500 progress-bar" data-width="8%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-10 rounded-3xl" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flex items-center space-x-6 mb-6">
+                        <span class="text-7xl font-black text-indigo-500">100+</span>
+                        <span class="text-2xl font-bold leading-tight uppercase">Anos para se<br>decompor</span>
+                    </div>
+                    <p class="text-lg text-slate-300">
+                        O jeans moderno já não é feito apenas de algodão. A mistura com <strong class="text-white">elastano e poliéster</strong> (derivados de petróleo) torna a reciclagem mecânica quase impossível e liberta microplásticos para os oceanos em cada lavagem que fazemos em casa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Soluções -->
+    <section id="solucoes" class="py-24 bg-indigo-900 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-10 bg-denim-pattern"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-heading font-bold mb-4 text-white">Caminhos para o Futuro</h2>
+                <p class="text-xl text-indigo-200">Como podemos transformar a Economia Circular numa realidade.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur p-8 rounded-2xl text-center" data-aos="flip-left" data-aos-delay="100">
+                    <i class="fa-solid fa-arrows-spin text-4xl text-white mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-white">Upcycling</h3>
+                    <p class="text-indigo-100">Transformar calças antigas em novos produtos de maior valor, como malas ou casacos, estendendo o ciclo de vida do tecido.</p>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur p-8 rounded-2xl text-center" data-aos="flip-left" data-aos-delay="300">
+                    <i class="fa-solid fa-leaf text-4xl text-white mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-white">Fibras Biodegradáveis</h3>
+                    <p class="text-indigo-100">Apoiar marcas que utilizam algodão 100% orgânico, sem misturas sintéticas, e corantes naturais livres de metais pesados.</p>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur p-8 rounded-2xl text-center" data-aos="flip-left" data-aos-delay="500">
+                    <i class="fa-solid fa-hand-holding-heart text-4xl text-white mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-white">Consumo Consciente</h3>
+                    <p class="text-indigo-100">A regra principal: comprar menos, escolher melhor e exigir transparência total na cadeia produtiva das marcas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+            <h2 class="text-2xl font-heading font-bold mb-6">Dúvidas sobre a apresentação?</h2>
+            <div class="inline-flex space-x-4 mb-8">
+                <a href="#" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-500 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-indigo-500 transition-colors">
+                    <i class="fa-regular fa-envelope text-xl"></i>
+                </a>
+            </div>
+            <div class="border-t border-slate-800 pt-8 mt-8 text-slate-500 text-sm">
+                <p class="mb-2"><strong>Equipa de Trabalho:</strong> Adicione os nomes dos 5 elementos aqui.</p>
+                <p>Trabalho Escolar desenvolvido para apresentação em sala de aula.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts para Animação -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar o AOS (Animate On Scroll)
+        AOS.init({
+            once: true, // A animação ocorre apenas uma vez
+            offset: 100, // Inicia a animação 100px antes do elemento aparecer
+            duration: 800, // Duração da animação em ms
+            easing: 'ease-out-cubic',
+        });
+
+        // Animação das Barras de Progresso ao fazer scroll
+        const progressBars = document.querySelectorAll('.progress-bar');
+        
+        const animateProgress = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                    bar.style.transition = "width 1.5s ease-in-out 0.5s";
+                    observer.unobserve(bar);
+                }
+            });
+        };
+
+        const progressObserver = new IntersectionObserver(animateProgress, { threshold: 0.5 });
+        
+        progressBars.forEach(bar => {
+            progressObserver.observe(bar);
+        });
+    </script>
+</body>
+</html>
